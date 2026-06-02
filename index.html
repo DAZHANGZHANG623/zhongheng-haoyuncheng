@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>中恒好运城 — 实景现房 即买即住即交证</title>
+  <meta name="description" content="运城北城·千亩综合体大盘，95-140㎡阳光三居，实景现房即买即住。6月钜惠，万元补贴助力安家。" />
+  <!-- WeChat share -->
+  <meta property="og:title" content="中恒好运城 — 实景现房 即买即住即交证" />
+  <meta property="og:description" content="运城北城·千亩综合体大盘，95-140㎡阳光三居。" />
+  <style>
+    /* ===== 品牌色 ===== */
+    :root {
+      --bg:      #0b0e17;
+      --surface: #131823;
+      --card:    #1a1f2e;
+      --fg:      #e8e6e3;
+      --muted:   #8b8d94;
+      --border:  #232837;
+      --accent:  #c9a96e;
+      --accent2: #d4b87a;
+      --accent-glow: rgba(201, 169, 110, 0.12);
+      --tag-bg:  rgba(201, 169, 110, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* ===== 通用组件 ===== */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      padding: 5px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    hr.accent-line {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      border: none;
+      margin: 16px 0 20px;
+    }
+
+    /* ===== 悬浮 CTA 按钮（微信端友好） ===== */
+    .fixed-cta {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .fixed-cta .btn-primary {
+      flex: 1;
+      height: 52px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b0e17;
+      border: none;
+      border-radius: 26px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(201, 169, 110, 0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fixed-cta .btn-primary:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2);
+    }
+    .fixed-cta .btn-phone {
+      width: 52px;
+      height: 52px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      max-height: 75vh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 40px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    /* 底部渐变遮罩 + 金色光晕 */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(11,14,23,0.98) 0%, rgba(11,14,23,0.6) 40%, transparent 100%);
+      z-index: 1;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: radial-gradient(ellipse at 70% 30%, oklch(30% 0.04 85 / 0.2) 0%, transparent 60%);
+      z-index: 1;
+    }
+    /* 下滑提示箭头 */
+    .scroll-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: bounce-down 2s infinite;
+    }
+    .scroll-hint span {
+      display: block;
+      width: 8px; height: 8px;
+      border-right: 1.5px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      transform: rotate(45deg);
+      opacity: 0.6;
+    }
+    .scroll-hint span + span { margin-top: 4px; opacity: 0.35; }
+    .scroll-hint span + span + span { opacity: 0.15; }
+    @keyframes bounce-down {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--tag-bg);
+      border: 1px solid oklch(70% 0.14 85 / 0.25);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+    .hero-tag.hot {
+      background: oklch(60% 0.18 25 / 0.2);
+      border-color: oklch(60% 0.18 25 / 0.4);
+      color: oklch(65% 0.16 28);
+    }
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .hero h1 .gold {
+      color: var(--accent);
+    }
+    .hero .hero-subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+    }
+    .hero-stat {}
+    .hero-stat .num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-stat .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== 项目概况 ===== */
+    .info-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .info-card .card-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .info-card .card-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .info-card.full {
+      grid-column: 1 / -1;
+      text-align: left;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .info-card.full strong {
+      color: var(--fg);
+    }
+
+    /* ===== 实景展示 ===== */
+    .gallery-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 24px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .gallery-scroll::-webkit-scrollbar { display: none; }
+    .gallery-card {
+      flex: 0 0 260px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .gallery-card-img {
+      aspect-ratio: 4/3;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-card-body {
+      padding: 14px;
+    }
+    .gallery-card-body h5 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+    .gallery-card-body p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 交房实景 */
+    .jiaofang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .jiaofang-card {
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .jiaofang-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .jiaofang-card-body {
+      padding: 10px 12px;
+    }
+    .jiaofang-card-body h5 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ===== 户型鉴赏 ===== */
+    .fp-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 24px 0 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .fp-tabs::-webkit-scrollbar { display: none; }
+    .fp-tab {
+      flex-shrink: 0;
+      padding: 10px 22px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fp-tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-glow);
+    }
+    .fp-panel { display: none; }
+    .fp-panel.active { display: block; }
+    .fp-diagram {
+      background: radial-gradient(ellipse at 50% 80%, rgba(201,169,110,0.08) 0%, #0a0d13 60%);
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* 户型图四角金色光晕装饰 */
+    .fp-diagram::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(201,169,110,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 0%, rgba(201,169,110,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(201,169,110,0.10) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 2;
+      border-radius: inherit;
+    }
+    /* 金色暗角叠加层 */
+    .fp-diagram::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.55), inset 0 0 3px rgba(201,169,110,0.15);
+      pointer-events: none;
+      z-index: 3;
+      border-radius: inherit;
+    }
+    .fp-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: calc(var(--radius-md) - 2px);
+      position: relative;
+      z-index: 1;
+      /* 优化输出图已自带深色金底风格，仅微调锐度 */
+      filter: contrast(1.06);
+      transition: filter 0.4s ease;
+    }
+    .fp-info {
+      margin-top: 20px;
+    }
+    .fp-info .fp-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .fp-info .fp-area {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .fp-info .fp-area small {
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .fp-info .fp-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .fp-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fp-feature {
+      padding: 6px 14px;
+      background: var(--accent-glow);
+      border-radius: 16px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    /* ===== 社区品质 ===== */
+    .quality-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .quality-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+    .quality-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .quality-text h5 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+    .quality-text p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ===== 区位配套 ===== */
+    .location-map {
+      margin-top: 24px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .location-map {
+      margin-bottom: 20px;
+    }
+    .location-map img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .amenity-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .amenity-card .icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .amenity-card h5 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+    .amenity-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    /* ===== 教育配套图片 ===== */
+    .edu-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 24px;
+    }
+    .edu-img-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .edu-img-card img {
+      width: 100%;
+      aspect-ratio: 3/2;
+      object-fit: cover;
+      display: block;
+    }
+    .edu-img-card .overlay-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 10px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.05em;
+      text-align: center;
+      background: linear-gradient(transparent, rgba(0,0,0,0.65));
+      pointer-events: none;
+    }
+
+    /* ===== 样板间 ===== */
+    .showroom-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 24px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .showroom-scroll::-webkit-scrollbar { display: none; }
+    .showroom-card {
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .showroom-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .showroom-card .showroom-label {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== 优惠活动 ===== */
+    .promo-hero {
+      background: linear-gradient(135deg, oklch(18% 0.03 85 / 0.3), oklch(14% 0.01 260));
+      border: 1px solid oklch(70% 0.14 85 / 0.2);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .promo-hero .promo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0e17;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 8px 24px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .promo-hero .promo-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .promo-hero .promo-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .gift-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .gift-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .gift-item .gift-num {
+      display: inline-block;
+      width: 28px; height: 28px;
+      line-height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0e17;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .gift-item .gift-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .gift-item .gift-highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ===== CTA + 表单 ===== */
+    .cta-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-top: 24px;
+    }
+    .cta-form h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .form-row {
+      margin-bottom: 14px;
+    }
+    .form-row label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+    }
+    .form-row input, .form-row select {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--fg);
+      font-size: 15px;
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.2s;
+    }
+    .form-row select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b8d94' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .form-row input:focus, .form-row select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .btn-submit {
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b0e17;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 4px;
+      transition: opacity 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-submit:active { opacity: 0.85; }
+
+    /* ===== Footer ===== */
+    .footer {
+      text-align: center;
+      padding: 32px 20px 100px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      border-top: 1px solid var(--border);
+    }
+    .footer .disclaimer {
+      color: oklch(50% 0.005 260);
+      margin-top: 8px;
+      font-size: 11px;
+    }
+
+    /* ===== 弹窗 ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      background: var(--card);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      width: 100%;
+      max-width: 480px;
+      padding: 32px 24px calc(24px + var(--safe-bottom));
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .modal-overlay.show .modal-sheet {
+      transform: translateY(0);
+    }
+    .modal-sheet h3 {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .modal-sheet .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .modal-close {
+      display: block;
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 23px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== 滚动渐显 ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== 响应式（大屏居中） ===== */
+    @media (min-width: 768px) {
+      .container { max-width: 640px; }
+      .hero h1 { font-size: 52px; }
+      .hero-stats { gap: 48px; }
+      .hero-stat .num { font-size: 32px; }
+      .info-cards { grid-template-columns: repeat(4, 1fr); }
+      .gift-list { grid-template-columns: repeat(3, 1fr); }
+      /* amenity-grid 保持 2 列，手机/电脑统一 */
+      .gallery-card { flex: 0 0 320px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 悬浮 CTA ==================== -->
+<div class="fixed-cta" id="fixed-cta">
+  <a href="tel:" class="btn-phone" aria-label="电话咨询" id="btn-phone">📞</a>
+  <button class="btn-primary" onclick="openModal()">预约看房 · 领取优惠</button>
+</div>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"><img src="images/yc-1.jpg" alt="中恒好运城实景" loading="eager" /></div>
+  <div class="scroll-hint"><span></span><span></span><span></span></div>
+  <div class="container hero-content">
+    <div class="hero-tags">
+      <span class="hero-tag hot">6月钜惠</span>
+      <span class="hero-tag">实景现房</span>
+      <span class="hero-tag">即买即住</span>
+    </div>
+    <h1><span class="gold">中恒</span>好运城</h1>
+    <p class="hero-subtitle">实景现房 · 即买即住即交证</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">~1000<span style="font-size:14px">亩</span></div>
+        <div class="label">占地面积</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">95–140</div>
+        <div class="label">建筑面积 / ㎡</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">~6000<span style="font-size:14px">户</span></div>
+        <div class="label">大社区</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 项目概况 ==================== -->
+<section class="section" id="overview">
+  <div class="container reveal">
+    <span class="section-label">项目概况</span>
+    <h2 class="section-title">运城北城 · 千亩综合体大盘</h2>
+    <p class="section-sub">鼎立北城之上，全方位的醇熟配套，满足多重生活所需。</p>
+    <hr class="accent-line" />
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="card-num">2.7</div>
+        <div class="card-label">容积率</div>
+      </div>
+      <div class="info-card">
+        <div class="card-num">35%</div>
+        <div class="card-label">绿地率</div>
+      </div>
+      <div class="info-card">
+        <div class="card-num">~80<span style="font-size:12px">m</span></div>
+        <div class="card-label">最宽楼间距</div>
+      </div>
+      <div class="info-card">
+        <div class="card-num">~4万<span style="font-size:12px">㎡</span></div>
+        <div class="card-label">中央公园园林</div>
+      </div>
+      <div class="info-card full">
+        <strong>开发商：</strong>山西运恒房地产开发有限公司 &nbsp;|&nbsp; <strong>物业：</strong>金恒物业 &nbsp;|&nbsp; <strong>建筑类型：</strong>高层
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 实景展示 ==================== -->
+<section class="section" id="gallery" style="padding-top: 0;">
+  <div class="reveal">
+    <div class="container" style="margin-bottom: 0;">
+      <span class="section-label">实景展示</span>
+      <h2 class="section-title">实景现房，品质看得见</h2>
+      <p class="section-sub">即买即住即装修，立马办证，拒绝期房等待。</p>
+    </div>
+    <div class="gallery-scroll" style="padding-left: max(20px, calc((100vw - 480px)/2 + 20px)); padding-right: max(20px, calc((100vw - 480px)/2 + 20px));">
+      <div class="gallery-card">
+        <div class="gallery-card-img"><img src="images/yc-2.jpg" alt="示范区实景" loading="lazy" /></div>
+        <div class="gallery-card-body"><h5>示范区实景 ①</h5></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-img"><img src="images/yc-3.jpg" alt="示范区实景" loading="lazy" /></div>
+        <div class="gallery-card-body"><h5>示范区实景 ②</h5></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-img"><img src="images/yc-4.jpg" alt="示范区实景" loading="lazy" /></div>
+        <div class="gallery-card-body"><h5>示范区实景 ③</h5></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-img"><img src="images/yc-5.jpg" alt="示范区实景" loading="lazy" /></div>
+        <div class="gallery-card-body"><h5>示范区实景 ④</h5></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-img"><img src="images/yc-6.jpg" alt="示范区实景" loading="lazy" /></div>
+        <div class="gallery-card-body"><h5>示范区实景 ⑤</h5></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-img"><img src="images/yc-7.jpg" alt="示范区实景" loading="lazy" /></div>
+        <div class="gallery-card-body"><h5>示范区实景 ⑥</h5></div>
+      </div>
+    </div>
+
+    <!-- 交房实景 -->
+    <div class="container reveal" style="margin-top: 20px;">
+      <span class="section-label">交房实景</span>
+      <h2 class="section-title" style="font-size: 22px; margin-bottom: 4px;">交付实拍，幸福兑现</h2>
+      <p class="section-sub" style="font-size: 13px;">每一把钥匙，都是承诺的兑现。</p>
+      <div class="jiaofang-grid">
+        <div class="jiaofang-card">
+          <img src="images/yc-jiaofang-1.jpg" alt="交房实景" loading="lazy" />
+          <div class="jiaofang-card-body"><h5>交房实景 ①</h5></div>
+        </div>
+        <div class="jiaofang-card">
+          <img src="images/yc-jiaofang-2.jpg" alt="交房实景" loading="lazy" />
+          <div class="jiaofang-card-body"><h5>交房实景 ②</h5></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== 户型鉴赏 ==================== -->
+<section class="section" id="floorplans">
+  <div class="container reveal">
+    <span class="section-label">户型鉴赏</span>
+    <h2 class="section-title">爆款阳光三居</h2>
+    <p class="section-sub">
+      建面约 95–140㎡ 全系阳光户型，最高约8m超高面积赠送，最大约7.5m双联巨幕阳台，LDK一体化设计。
+    </p>
+    <hr class="accent-line" />
+
+    <div class="fp-tabs" id="fp-tabs">
+      <button class="fp-tab active" data-idx="0">95㎡</button>
+      <button class="fp-tab" data-idx="1">105㎡</button>
+      <button class="fp-tab" data-idx="2">108㎡</button>
+      <button class="fp-tab" data-idx="3">115㎡</button>
+      <button class="fp-tab" data-idx="4">125㎡</button>
+      <button class="fp-tab" data-idx="5">140㎡</button>
+    </div>
+
+    <!-- 95㎡ -->
+    <div class="fp-panel active" data-idx="0">
+      <div class="fp-diagram">
+        <img src="images/fp-95.jpg" alt="95㎡ 户型平面图" class="fp-img" />
+      </div>
+      <div class="fp-info">
+        <div class="fp-name">95㎡ 精致三居</div>
+        <div class="fp-area">95 <small>㎡</small></div>
+        <div class="fp-desc">三室两厅一卫 · 三开间朝南 · LDK一体化</div>
+        <div class="fp-features">
+          <span class="fp-feature">三面宽朝南</span>
+          <span class="fp-feature">南向景观阳台</span>
+          <span class="fp-feature">主卧飘窗</span>
+          <span class="fp-feature">U型厨房</span>
+          <span class="fp-feature">独立玄关</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 105㎡ -->
+    <div class="fp-panel" data-idx="1">
+      <div class="fp-diagram">
+        <img src="images/fp-105.jpg" alt="105㎡ 户型平面图" class="fp-img" />
+      </div>
+      <div class="fp-info">
+        <div class="fp-name">105㎡ 阳光三居</div>
+        <div class="fp-area">105 <small>㎡</small></div>
+        <div class="fp-desc">三室两厅两卫 · 三开间朝南 · LDK一体化</div>
+        <div class="fp-features">
+          <span class="fp-feature">三面宽朝南</span>
+          <span class="fp-feature">双联巨幕阳台</span>
+          <span class="fp-feature">主卧套房</span>
+          <span class="fp-feature">U型厨房</span>
+          <span class="fp-feature">独立玄关</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 108㎡ -->
+    <div class="fp-panel" data-idx="2">
+      <div class="fp-diagram">
+        <img src="images/fp-108.jpg" alt="108㎡ 户型平面图" class="fp-img" />
+      </div>
+      <div class="fp-info">
+        <div class="fp-name">108㎡ 舒居三居</div>
+        <div class="fp-area">108 <small>㎡</small></div>
+        <div class="fp-desc">三室两厅两卫 · 三开间朝南 · 南北通透</div>
+        <div class="fp-features">
+          <span class="fp-feature">三面宽朝南</span>
+          <span class="fp-feature">双联阳台</span>
+          <span class="fp-feature">主卧套房</span>
+          <span class="fp-feature">南北通透</span>
+          <span class="fp-feature">独立玄关</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 115㎡ -->
+    <div class="fp-panel" data-idx="3">
+      <div class="fp-diagram">
+        <img src="images/fp-115.jpg" alt="115㎡ 户型平面图" class="fp-img" />
+      </div>
+      <div class="fp-info">
+        <div class="fp-name">115㎡ 宽境三居</div>
+        <div class="fp-area">115 <small>㎡</small></div>
+        <div class="fp-desc">三室两厅两卫 · 三开间朝南 · 约7m巨幕阳台</div>
+        <div class="fp-features">
+          <span class="fp-feature">三面宽朝南</span>
+          <span class="fp-feature">约7m双联阳台</span>
+          <span class="fp-feature">主卧步入式衣帽间</span>
+          <span class="fp-feature">南北通透</span>
+          <span class="fp-feature">最高赠送约6㎡</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 125㎡ -->
+    <div class="fp-panel" data-idx="4">
+      <div class="fp-diagram">
+        <img src="images/fp-125.jpg" alt="125㎡ 户型平面图" class="fp-img" />
+      </div>
+      <div class="fp-info">
+        <div class="fp-name">125㎡ 宽幕三居</div>
+        <div class="fp-area">125 <small>㎡</small></div>
+        <div class="fp-desc">三室两厅两卫 · 四开间朝南 · 约7.5m巨幕阳台</div>
+        <div class="fp-features">
+          <span class="fp-feature">四开间朝南</span>
+          <span class="fp-feature">约7.5m双联阳台</span>
+          <span class="fp-feature">步入式衣帽间</span>
+          <span class="fp-feature">南北通透</span>
+          <span class="fp-feature">最高赠送约8㎡</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 140㎡ -->
+    <div class="fp-panel" data-idx="5">
+      <div class="fp-diagram">
+        <img src="images/fp-140.jpg" alt="140㎡ 户型平面图" class="fp-img" />
+      </div>
+      <div class="fp-info">
+        <div class="fp-name">140㎡ 奢阔三居</div>
+        <div class="fp-area">140 <small>㎡</small></div>
+        <div class="fp-desc">三室两厅两卫 · 四开间朝南 · 中西双厨 · 主卧露台</div>
+        <div class="fp-features">
+          <span class="fp-feature">四开间朝南</span>
+          <span class="fp-feature">约7.5m跑道式阳台</span>
+          <span class="fp-feature">中西双厨</span>
+          <span class="fp-feature">主卧私属露台</span>
+          <span class="fp-feature">独立书房/家政间</span>
+          <span class="fp-feature">最高赠送约8㎡</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 样板间鉴赏 ==================== -->
+<section class="section" id="showroom" style="padding-top: 0;">
+  <div class="reveal">
+    <div class="container" style="margin-bottom: 0;">
+      <span class="section-label">样板间鉴赏</span>
+      <h2 class="section-title">精工样板，所见即所得</h2>
+      <p class="section-sub">实景样板间现已开放，欢迎亲临品鉴。</p>
+    </div>
+    <div class="showroom-scroll" style="padding-left: max(20px, calc((100vw - 480px)/2 + 20px)); padding-right: max(20px, calc((100vw - 480px)/2 + 20px));">
+      <div class="showroom-card">
+        <img src="images/yc-11.jpg" alt="样板间实景" loading="lazy" />
+        <span class="showroom-label">样板间 ①</span>
+      </div>
+      <div class="showroom-card">
+        <img src="images/yc-12.jpg" alt="样板间实景" loading="lazy" />
+        <span class="showroom-label">样板间 ②</span>
+      </div>
+      <div class="showroom-card">
+        <img src="images/yc-13.jpg" alt="样板间实景" loading="lazy" />
+        <span class="showroom-label">样板间 ③</span>
+      </div>
+      <div class="showroom-card">
+        <img src="images/yc-14.jpg" alt="样板间实景" loading="lazy" />
+        <span class="showroom-label">样板间 ④</span>
+      </div>
+      <div class="showroom-card">
+        <img src="images/yc-15.jpg" alt="样板间实景" loading="lazy" />
+        <span class="showroom-label">样板间 ⑤</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 社区品质 ==================== -->
+<section class="section" id="quality" style="padding-top: 0;">
+  <div class="container reveal">
+    <span class="section-label">社区品质</span>
+    <h2 class="section-title">智慧物管，全方位守护</h2>
+    <p class="section-sub">多项差异化智能配置，打造安全、私密、温馨的智能社区。</p>
+    <hr class="accent-line" />
+
+    <div class="quality-list">
+      <div class="quality-item">
+        <div class="quality-icon">🏛</div>
+        <div class="quality-text">
+          <h5>人脸识别入户</h5>
+          <p>大门及大堂人脸识别，便捷安全归家</p>
+        </div>
+      </div>
+      <div class="quality-item">
+        <div class="quality-icon">📹</div>
+        <div class="quality-text">
+          <h5>360° 无死角监控</h5>
+          <p>360度无死角监控，社区全覆盖无盲区</p>
+        </div>
+      </div>
+      <div class="quality-item">
+        <div class="quality-icon">🛡</div>
+        <div class="quality-text">
+          <h5>周界安防报警</h5>
+          <p>红外对射周界安防，有效防止外部侵越</p>
+        </div>
+      </div>
+      <div class="quality-item">
+        <div class="quality-icon">🛗</div>
+        <div class="quality-text">
+          <h5>智能梯控系统</h5>
+          <p>智能梯控刷卡到层，智感怡享生活</p>
+        </div>
+      </div>
+      <div class="quality-item">
+        <div class="quality-icon">🪟</div>
+        <div class="quality-text">
+          <h5>Low-E双层中空玻璃</h5>
+          <p>Low-E镀膜工艺，隔音降噪静谧空间</p>
+        </div>
+      </div>
+      <div class="quality-item">
+        <div class="quality-icon">🌳</div>
+        <div class="quality-text">
+          <h5>约4万㎡中央公园园林</h5>
+          <p>约80米奢阔楼距，一带两轴三环多组团</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 全维配套 ==================== -->
+<section class="section" id="location" style="padding-top: 0;">
+  <div class="container reveal">
+    <span class="section-label">全维配套</span>
+    <h2 class="section-title">畅享"城"熟生活</h2>
+    <p class="section-sub">
+      运城北高铁站、吾悦广场15分钟即达。项目周边复旦大街、学院西路等纵横交通路网，直达209国道、运稷路。
+    </p>
+    <hr class="accent-line" />
+
+    <div class="location-map">
+        <img src="images/yc-location.jpg" alt="项目区位图" loading="lazy" />
+      </div>
+
+    <!-- 教育配套实景 -->
+    <div class="edu-images">
+      <div class="edu-img-card">
+        <img src="images/yc-9.jpg" alt="配建小学效果图" loading="lazy" />
+        <span class="overlay-label">配建小学效果图</span>
+      </div>
+      <div class="edu-img-card">
+        <img src="images/yc-10.jpg" alt="规划中学效果图" loading="lazy" />
+        <span class="overlay-label">规划中学效果图</span>
+      </div>
+    </div>
+
+    <div class="amenity-grid">
+      <div class="amenity-card">
+        <div class="icon">🏫</div>
+        <h5>幼小初高15年公立教育</h5>
+        <p>配建小学+规划中学，复旦示范学校环伺</p>
+      </div>
+      <div class="amenity-card">
+        <div class="icon">🏥</div>
+        <h5>三甲医疗护航</h5>
+        <p>紧邻中心医院高新区分院，时刻守护家人健康</p>
+      </div>
+      <div class="amenity-card">
+        <div class="icon">🚄</div>
+        <h5>高铁站15分钟即达</h5>
+        <p>运城北高铁站高速直达，畅达全国高铁网络</p>
+      </div>
+      <div class="amenity-card">
+        <div class="icon">🛍</div>
+        <h5>商圈环伺</h5>
+        <p>吾悦广场、欢乐港等商业体步行即达</p>
+      </div>
+      <div class="amenity-card">
+        <div class="icon">🌳</div>
+        <h5>舜帝公园为邻</h5>
+        <p>紧邻舜帝公园，全龄景观自然触手可及</p>
+      </div>
+      <div class="amenity-card">
+        <div class="icon">🏟</div>
+        <h5>市体育馆</h5>
+        <p>紧邻运城市体育馆，运动健身随时享</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6月钜惠 ==================== -->
+<section class="section" id="promo" style="padding-top: 0;">
+  <div class="container reveal">
+    <span class="section-label">限时优惠</span>
+    <h2 class="section-title">返乡钜惠，万元补贴助力安家</h2>
+    <p class="section-sub">限时活动，具体以售楼部公示为准。</p>
+    <hr class="accent-line" />
+
+    <div class="promo-hero">
+      <div class="promo-badge">6月钜惠</div>
+      <div class="promo-title">总房价限时优惠 10%</div>
+      <div class="promo-sub">更有万元补贴 + 一口价房源，多重好礼助力安家</div>
+    </div>
+
+    <div class="gift-list">
+      <div class="gift-item">
+        <div class="gift-num">1</div>
+        <div class="gift-text">返乡限时 <span class="gift-highlight">5套一口价</span> 房源</div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">2</div>
+        <div class="gift-text">返乡钜惠，总房价<span class="gift-highlight">限时优惠10%</span></div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">3</div>
+        <div class="gift-text"><span class="gift-highlight">万元奖励</span>，推荐成交闪电月结</div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">4</div>
+        <div class="gift-text"><span class="gift-highlight">千元定金</span>，提前锁定超值优惠</div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">5</div>
+        <div class="gift-text">活动期间购房享<span class="gift-highlight">万元补贴</span></div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">6</div>
+        <div class="gift-text">到访售楼部，即可领取<span class="gift-highlight">精美对联</span>一份</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 预约看房 ==================== -->
+<section class="section" id="contact" style="padding-top: 0;">
+  <div class="container reveal">
+    <span class="section-label">预约品鉴</span>
+    <h2 class="section-title">亲临其境，感受品质</h2>
+    <p class="section-sub">实景样板间现已开放，欢迎预约参观。置业顾问一对一专属服务。</p>
+    <hr class="accent-line" />
+
+    <div class="cta-form">
+      <h4>📋 预约看房</h4>
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <label>您的称呼</label>
+          <input type="text" placeholder="请输入姓名" required />
+        </div>
+        <div class="form-row">
+          <label>手机号码</label>
+          <input type="tel" placeholder="请输入手机号" required />
+        </div>
+        <div class="form-row">
+          <label>意向户型</label>
+          <select>
+            <option value="">请选择意向户型</option>
+            <option>95㎡ 精致三居</option>
+            <option>105㎡ 阳光三居</option>
+            <option>108㎡ 舒居三居</option>
+            <option>115㎡ 宽境三居</option>
+            <option>125㎡ 宽幕三居</option>
+            <option>140㎡ 奢阔三居</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">提交预约</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer">
+  <p>中恒好运城 &copy; 2026</p>
+  <p class="disclaimer">本页面为设计稿 · 实际信息以项目方公布为准 · 最终以政府规划审批为准</p>
+  <p class="disclaimer">开发商：山西运恒房地产开发有限公司</p>
+</footer>
+
+<!-- ==================== 预约弹窗 ==================== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-sheet" id="modal-sheet" onclick="event.stopPropagation()">
+    <h3>📋 快速预约</h3>
+    <p class="modal-sub">留下联系方式，置业顾问将第一时间回电</p>
+    <form onsubmit="handleModalSubmit(event)">
+      <div class="form-row">
+        <label>您的称呼</label>
+        <input type="text" placeholder="请输入姓名" required id="modal-name" />
+      </div>
+      <div class="form-row">
+        <label>手机号码</label>
+        <input type="tel" placeholder="请输入手机号" required id="modal-phone" />
+      </div>
+      <button type="submit" class="btn-submit">立即预约</button>
+    </form>
+    <button class="modal-close" onclick="closeModal()">取消</button>
+  </div>
+</div>
+
+<script>
+  // ===== 户型切换 =====
+  document.querySelectorAll('.fp-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = tab.dataset.idx;
+      document.querySelectorAll('.fp-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.fp-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const panel = document.querySelector(`.fp-panel[data-idx="${idx}"]`);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  // ===== 滚动渐显 =====
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== 悬浮CTA显隐 =====
+  const fixedCta = document.getElementById('fixed-cta');
+  const contactSection = document.getElementById('contact');
+  const ctaObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      fixedCta.style.opacity = e.isIntersecting ? '0' : '1';
+      fixedCta.style.pointerEvents = e.isIntersecting ? 'none' : 'auto';
+    });
+  }, { threshold: 0.3 });
+  if (contactSection) ctaObserver.observe(contactSection);
+
+  // ===== 弹窗 =====
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(e) {
+    if (e && e.target !== document.getElementById('modal-overlay')) return;
+    document.getElementById('modal-overlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // ===== 表单提交 =====
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    const orig = btn.textContent;
+    btn.textContent = '✅ 已提交，我们会尽快联系您';
+    btn.style.opacity = '0.75';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = orig; btn.style.opacity = '1'; btn.disabled = false; e.target.reset(); }, 3000);
+  }
+
+  function handleModalSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    const orig = btn.textContent;
+    btn.textContent = '✅ 已提交';
+    btn.style.opacity = '0.75';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = orig; btn.style.opacity = '1'; btn.disabled = false;
+      e.target.reset();
+      closeModal();
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
